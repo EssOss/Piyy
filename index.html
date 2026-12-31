@@ -25,22 +25,15 @@
                         sans: ['"Plus Jakarta Sans"', 'sans-serif'],
                     },
                     colors: {
-                        midnight: '#0c0c1d',
-                        charcoalPurple: '#1e162e',
-                        ivory: '#faf5eb',
-                        ivorySoft: '#f2eadb',
-                        gold: {
-                            200: '#fef0c7',
-                            300: '#f7dc94',
-                            400: '#e8c166',
-                            500: '#cfa042',
-                        },
-                        roseGold: {
-                            200: '#fad7dc',
-                            300: '#f0b8c1',
-                            400: '#d88292',
-                            500: '#b9586b',
-                            600: '#8d3547',
+                        obsidian: '#070608',
+                        charcoalPink: '#181018',
+                        softPink: '#ffd6e7',
+                        rosePink: {
+                            200: '#ffc2dc',
+                            300: '#ff94c2',
+                            400: '#f45d9b',
+                            500: '#d6337a',
+                            600: '#9e1b55',
                         }
                     }
                 }
@@ -49,22 +42,22 @@
     </script>
 
     <style>
-        /* Latar malam tahun baru yang lembut & hangat */
+        /* Latar hitam obsidian dengan sentuhan pink elegan */
         body {
-            background: radial-gradient(circle at 20% 20%, #2a1d42 0%, #161229 45%, #0c0c1d 100%);
+            background: radial-gradient(circle at 18% 18%, #2b0f1e 0%, #120910 42%, #070608 100%);
             min-height: 100vh;
             overflow-x: hidden;
-            color: #f8f1e7;
+            color: #fdf2f7;
         }
 
-        /* Bokeh emas hangat di latar belakang */
+        /* Bokeh pink lembut di latar belakang */
         .bokeh-orb {
             position: fixed;
             border-radius: 9999px;
-            filter: blur(55px);
+            filter: blur(65px);
             pointer-events: none;
             z-index: 0;
-            opacity: 0.22;
+            opacity: 0.24;
             animation: floatOrb 12s ease-in-out infinite alternate;
         }
 
@@ -85,16 +78,16 @@
             animation: gentleShake 0.45s ease-in-out;
         }
 
-        /* Glassmorphism Card */
+        /* Glassmorphism Card (Hitam transparan + border pink) */
         .glass-card {
-            background: rgba(24, 19, 42, 0.58);
+            background: rgba(16, 10, 15, 0.72);
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
-            border: 1px solid rgba(240, 184, 193, 0.28);
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 148, 194, 0.28);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 194, 220, 0.14);
         }
 
-        /* Gaya Amplop 3D */
+        /* Gaya Amplop 3D (Nuansa Pink Soft & Hitam Elegan) */
         .envelope-wrapper {
             perspective: 1200px;
         }
@@ -102,9 +95,9 @@
             position: relative;
             width: min(92vw, 390px);
             height: 250px;
-            background: linear-gradient(145deg, #f3e8d6, #e6d6be);
+            background: linear-gradient(145deg, #24131e, #160c13);
             border-radius: 14px;
-            box-shadow: 0 24px 55px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(185, 138, 102, 0.25);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), 0 0 30px rgba(244, 93, 155, 0.18), inset 0 0 0 1px rgba(255, 148, 194, 0.25);
             transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease;
         }
         .envelope-3d:hover .wax-seal {
@@ -116,19 +109,19 @@
             left: 0;
             width: 100%;
             height: 55%;
-            background: linear-gradient(180deg, #ede0cb 0%, #dfc9aa 100%);
+            background: linear-gradient(180deg, #331929 0%, #24111d 100%);
             clip-path: polygon(0 0, 100% 0, 50% 100%);
             transform-origin: top center;
             transition: transform 0.85s cubic-bezier(0.4, 0, 0.2, 1);
             z-index: 4;
             border-top-left-radius: 14px;
             border-top-right-radius: 14px;
-            filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.15));
+            filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.45));
         }
         .envelope-pocket-left {
             position: absolute;
             inset: 0;
-            background: linear-gradient(135deg, #f7efe2 0%, #eadbc5 100%);
+            background: linear-gradient(135deg, #2b1523 0%, #1c0e17 100%);
             clip-path: polygon(0 0, 50% 52%, 0 100%);
             z-index: 3;
             border-radius: 14px;
@@ -136,7 +129,7 @@
         .envelope-pocket-right {
             position: absolute;
             inset: 0;
-            background: linear-gradient(225deg, #f6eee0 0%, #e5d4bb 100%);
+            background: linear-gradient(225deg, #291421 0%, #190c14 100%);
             clip-path: polygon(100% 0, 50% 52%, 100% 100%);
             z-index: 3;
             border-radius: 14px;
@@ -144,7 +137,7 @@
         .envelope-pocket-bottom {
             position: absolute;
             inset: 0;
-            background: linear-gradient(0deg, #e8d8c0 0%, #f7f0e4 100%);
+            background: linear-gradient(0deg, #1b0d16 0%, #2d1725 100%);
             clip-path: polygon(0 100%, 50% 48%, 100% 100%);
             z-index: 3;
             border-radius: 14px;
@@ -155,11 +148,11 @@
             right: 7%;
             bottom: 8px;
             height: 82%;
-            background: #faf5eb;
+            background: #fff0f6;
             border-radius: 10px;
             z-index: 2;
             padding: 18px;
-            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
             transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
         }
         .envelope-open .envelope-flap {
@@ -177,8 +170,8 @@
             width: 68px;
             height: 68px;
             border-radius: 9999px;
-            background: radial-gradient(circle at 30% 30%, #e8a4b0 0%, #b9586b 55%, #7d2d3d 100%);
-            box-shadow: 0 8px 22px rgba(125, 45, 61, 0.55), inset 0 2px 5px rgba(255, 255, 255, 0.35), inset 0 -4px 8px rgba(60, 15, 25, 0.4);
+            background: radial-gradient(circle at 30% 30%, #ffb3d4 0%, #f45d9b 52%, #a61c58 100%);
+            box-shadow: 0 8px 26px rgba(244, 93, 155, 0.65), 0 0 18px rgba(244, 93, 155, 0.45), inset 0 2px 5px rgba(255, 255, 255, 0.45), inset 0 -4px 8px rgba(90, 12, 46, 0.45);
             z-index: 5;
             display: flex;
             align-items: center;
@@ -192,13 +185,13 @@
             pointer-events: none;
         }
 
-        /* Animasi kertas surat */
+        /* Kertas surat gelap elegan bernuansa dark velvet black & pink */
         .paper-texture {
-            background-color: #faf5eb;
+            background-color: #130b11;
             background-image:
-                radial-gradient(rgba(185, 138, 102, 0.08) 1px, transparent 0),
-                linear-gradient(180deg, rgba(255,255,255,0.6) 0%, rgba(242,234,219,0.5) 100%);
-            background-size: 20px 20px, 100% 100%;
+                radial-gradient(rgba(255, 148, 194, 0.08) 1px, transparent 0),
+                linear-gradient(180deg, rgba(43, 18, 33, 0.55) 0%, rgba(14, 9, 13, 0.92) 100%);
+            background-size: 22px 22px, 100% 100%;
         }
 
         /* Fade-in bertahap untuk paragraf surat */
@@ -235,49 +228,102 @@
             animation: heartFall linear forwards;
         }
 
-        /* Kartu Polaroid */
+        /* Kartu Polaroid (Hitam-pink elegan) */
         .polaroid-card {
-            background: #fdfaf5;
+            background: #170f15;
+            border: 1px solid rgba(255, 148, 194, 0.25);
             padding: 12px 12px 26px 12px;
-            border-radius: 6px;
-            box-shadow: 0 18px 36px rgba(0, 0, 0, 0.38);
-            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+            border-radius: 8px;
+            box-shadow: 0 18px 36px rgba(0, 0, 0, 0.65);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
         }
         .polaroid-card:hover {
             transform: translateY(-8px) rotate(0deg) scale(1.03) !important;
-            box-shadow: 0 26px 48px rgba(0, 0, 0, 0.5);
+            border-color: rgba(255, 148, 194, 0.65);
+            box-shadow: 0 26px 48px rgba(0, 0, 0, 0.8), 0 0 24px rgba(244, 93, 155, 0.22);
             z-index: 10;
+        }
+
+        /* =========================================================
+           LAYAR FULLSCREEN BUKET 11 MAWAR MERAH (mawar.html overlay)
+           ========================================================= */
+        .rose-overlay {
+            background: radial-gradient(circle at 50% 35%, #2b0d1d 0%, #10070d 50%, #050406 100%);
+        }
+        .stem {
+            fill: none;
+            stroke-linecap: round;
+            stroke-dasharray: 560;
+            stroke-dashoffset: 560;
+            animation: drawStem 2.2s ease forwards;
+        }
+        @keyframes drawStem {
+            to { stroke-dashoffset: 0; }
+        }
+        .bloom {
+            transform-box: fill-box;
+            transform-origin: center;
+            transform: scale(0);
+            opacity: 0;
+            animation: popBloom 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes popBloom {
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        .sway {
+            transform-origin: bottom center;
+            animation: gentleSway 6s ease-in-out infinite alternate;
+        }
+        @keyframes gentleSway {
+            0% { transform: rotate(-1.2deg); }
+            100% { transform: rotate(1.2deg); }
+        }
+        .petal-fall {
+            position: fixed;
+            top: -10vh;
+            pointer-events: none;
+            z-index: 70;
+            animation: fall linear forwards;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-5vh) rotate(0deg); opacity: 0; }
+            15% { opacity: 0.9; }
+            85% { opacity: 0.85; }
+            100% { transform: translateY(110vh) rotate(320deg); opacity: 0; }
         }
     </style>
 </head>
-<body class="font-sans antialiased selection:bg-roseGold-300/40 selection:text-gold-200">
+<body class="font-sans antialiased selection:bg-rosePink-400/40 selection:text-white">
 
     <!-- Canvas Kembang Api & Bintang Berkelip -->
     <canvas id="skyCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
 
-    <!-- Ornamen Bokeh Emas Lembut -->
-    <div class="bokeh-orb w-72 h-72 bg-gold-400 top-[-40px] left-[-60px]"></div>
-    <div class="bokeh-orb w-96 h-96 bg-roseGold-400 bottom-[-80px] right-[-60px]" style="animation-delay: 2s;"></div>
-    <div class="bokeh-orb w-64 h-64 bg-purple-500 top-[40%] left-[60%]" style="animation-delay: 4s;"></div>
+    <!-- Ornamen Bokeh Pink Lembut -->
+    <div class="bokeh-orb w-80 h-80 bg-rosePink-400 top-[-60px] left-[-60px]"></div>
+    <div class="bokeh-orb w-96 h-96 bg-rosePink-500 bottom-[-90px] right-[-70px]" style="animation-delay: 2s;"></div>
+    <div class="bokeh-orb w-72 h-72 bg-pink-300 top-[42%] left-[58%] opacity-15" style="animation-delay: 4s;"></div>
 
     <!-- =========================================================
          LAYAR 1: PASSWORD LOCK SCREEN (TANGGAL JADIAN 01112026)
          ========================================================= -->
     <section id="lockScreen" class="relative z-20 min-h-screen w-full flex items-center justify-center px-4 py-10 transition-all duration-700">
         <div id="lockCard" class="glass-card w-full max-w-md rounded-3xl p-7 sm:p-9 text-center">
-            <div class="mx-auto mb-5 w-16 h-16 rounded-full bg-gradient-to-br from-roseGold-300/30 to-gold-300/20 border border-roseGold-300/40 flex items-center justify-center shadow-lg">
-                <svg class="w-7 h-7 text-roseGold-200" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <div class="mx-auto mb-5 w-16 h-16 rounded-full bg-rosePink-400/15 border border-rosePink-300/40 flex items-center justify-center shadow-lg shadow-rosePink-500/15">
+                <svg class="w-7 h-7 text-rosePink-300" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
                 </svg>
             </div>
 
-            <p class="text-xs uppercase tracking-[0.28em] text-gold-300/90 mb-2">Menuju 2027</p>
-            <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-ivory mb-3">
+            <p class="text-xs uppercase tracking-[0.28em] text-rosePink-300 mb-2">Menuju 2027</p>
+            <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-white mb-3">
                 Sebuah Surat untukmu ✨
             </h1>
-            <p class="text-sm text-ivory/75 leading-relaxed mb-6">
+            <p class="text-sm text-softPink/75 leading-relaxed mb-6">
                 Masukkan tanggal jadian kita ya sayang<br>
-                <span class="text-roseGold-200/90 text-xs">(Format: DDMMYYYY)</span>
+                <span class="text-rosePink-300/90 text-xs">(Format: DDMMYYYY)</span>
             </p>
 
             <form id="passwordForm" class="space-y-4">
@@ -289,17 +335,17 @@
                         maxlength="8"
                         placeholder="Contoh: 01012026"
                         autocomplete="off"
-                        class="w-full text-center tracking-[0.35em] text-lg font-medium py-3.5 px-4 rounded-2xl bg-white/10 border border-roseGold-300/35 text-ivory placeholder:text-ivory/35 placeholder:tracking-normal focus:outline-none focus:ring-2 focus:ring-roseGold-300/70 focus:border-roseGold-300 transition"
+                        class="w-full text-center tracking-[0.35em] text-lg font-medium py-3.5 px-4 rounded-2xl bg-black/45 border border-rosePink-300/35 text-white placeholder:text-softPink/35 placeholder:tracking-normal focus:outline-none focus:ring-2 focus:ring-rosePink-400/70 focus:border-rosePink-400 transition"
                     />
                 </div>
 
-                <p id="errorMsg" class="hidden text-sm text-roseGold-200 bg-roseGold-500/20 border border-roseGold-300/30 rounded-xl py-2.5 px-3">
+                <p id="errorMsg" class="hidden text-sm text-rosePink-200 bg-rosePink-500/20 border border-rosePink-400/40 rounded-xl py-2.5 px-3">
                     Coba diingat lagi tanggal jadian kita ya sayang ❤️
                 </p>
 
                 <button
                     type="submit"
-                    class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-roseGold-500 via-roseGold-400 to-gold-400 text-white font-medium shadow-lg shadow-roseGold-600/30 hover:brightness-110 active:scale-[0.98] transition cursor-pointer"
+                    class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-rosePink-600 via-rosePink-400 to-rosePink-300 text-white font-medium shadow-lg shadow-rosePink-500/30 hover:brightness-110 active:scale-[0.98] transition cursor-pointer"
                 >
                     Buka Suratnya 💌
                 </button>
@@ -312,52 +358,52 @@
          ========================================================= -->
     <section id="envelopeScreen" class="hidden relative z-20 min-h-screen w-full flex flex-col items-center justify-center px-4 py-12 opacity-0 transition-opacity duration-700">
         <div class="text-center mb-10 max-w-md">
-            <p class="font-script text-2xl sm:text-3xl text-roseGold-200 mb-1">Untuk Sayangku yang paling berharga</p>
-            <h2 class="font-serif text-3xl sm:text-4xl text-ivory">Klik segel hatinya ya ✨</h2>
+            <p class="font-script text-2xl sm:text-3xl text-rosePink-300 mb-1">Untuk Sayangku yang paling berharga</p>
+            <h2 class="font-serif text-3xl sm:text-4xl text-white">Klik segel hatinya ya ✨</h2>
         </div>
 
         <div class="envelope-wrapper">
             <div id="envelopeBox" class="envelope-3d">
                 <div class="envelope-letter-preview flex flex-col items-center justify-start text-center">
-                    <span class="text-xs uppercase tracking-[0.2em] text-roseGold-500/80 mb-1">Tahun Baru 2027</span>
-                    <p class="font-hand text-2xl text-stone-700">Hai sayangku...</p>
+                    <span class="text-xs uppercase tracking-[0.2em] text-rosePink-500 mb-1">Tahun Baru 2027</span>
+                    <p class="font-hand text-2xl text-stone-800">Hai sayangku...</p>
                 </div>
                 <div class="envelope-flap"></div>
                 <div class="envelope-pocket-left"></div>
                 <div class="envelope-pocket-right"></div>
                 <div class="envelope-pocket-bottom"></div>
 
-                <!-- Segel Lilin Hati Rose Gold -->
+                <!-- Segel Lilin Hati Pink Menyala -->
                 <button id="waxSealBtn" type="button" class="wax-seal" aria-label="Buka amplop surat cinta">
-                    <svg class="w-8 h-8 text-ivory drop-shadow" fill="currentColor" viewBox="0 0 24 24">
+                    <svg class="w-8 h-8 text-white drop-shadow" fill="currentColor" viewBox="0 0 24 24">
                         <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
                     </svg>
                 </button>
             </div>
         </div>
 
-        <p class="mt-8 text-xs text-ivory/60 tracking-wide">Sentuh hati di tengah amplop untuk membuka</p>
+        <p class="mt-8 text-xs text-softPink/60 tracking-wide">Sentuh hati di tengah amplop untuk membuka</p>
     </section>
 
     <!-- =========================================================
-         LAYAR 3: ISI SURAT CINTA + GALERI FOTO KITA (POLAROID)
+         LAYAR 3: ISI SURAT CINTA + GALERI FOTO POLAROID
          ========================================================= -->
     <main id="letterScreen" class="hidden relative z-20 w-full max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16 opacity-0 transition-opacity duration-1000">
         <!-- Header Kecil -->
         <div class="text-center mb-8 sm:mb-10">
-            <span class="inline-block px-4 py-1.5 rounded-full bg-white/10 border border-gold-300/30 text-xs uppercase tracking-[0.25em] text-gold-200 mb-3">
+            <span class="inline-block px-4 py-1.5 rounded-full bg-rosePink-400/10 border border-rosePink-300/35 text-xs uppercase tracking-[0.25em] text-rosePink-200 mb-3">
                 31 Desember 2026 &rarr; 2027
             </span>
-            <h2 class="font-serif text-3xl sm:text-5xl text-ivory">Selamat Tahun Baru, Sayangku</h2>
+            <h2 class="font-serif text-3xl sm:text-5xl text-white">Selamat Tahun Baru, Sayangku</h2>
         </div>
 
-        <!-- Kertas Surat Cinta -->
-        <article class="paper-texture text-stone-800 rounded-3xl p-6 sm:p-11 md:p-12 shadow-2xl border border-gold-300/40 relative overflow-hidden">
-            <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-roseGold-400 via-gold-400 to-roseGold-400"></div>
+        <!-- Kertas Surat Cinta (Dark Velvet Black & Pink) -->
+        <article class="paper-texture text-softPink/95 rounded-3xl p-6 sm:p-11 md:p-12 shadow-2xl border border-rosePink-300/30 relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-rosePink-600 via-rosePink-300 to-rosePink-600"></div>
 
             <div class="font-lora text-[16px] sm:text-[17.5px] leading-[1.9] space-y-5 max-w-2xl mx-auto">
-                <!-- Bagian Pembuka (Langsung Tampil) -->
-                <p class="font-serif italic text-xl sm:text-2xl text-roseGold-600 font-semibold">
+                <!-- Bagian Pembuka -->
+                <p class="font-serif italic text-xl sm:text-2xl text-rosePink-300 font-semibold">
                     Hai sayangku, duniaku, cantikku, istriku...
                 </p>
 
@@ -370,7 +416,7 @@
                     <button
                         id="readMoreBtn"
                         type="button"
-                        class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-roseGold-500 to-roseGold-400 text-white text-sm font-sans font-medium shadow-md hover:shadow-lg hover:brightness-105 active:scale-95 transition cursor-pointer"
+                        class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-rosePink-600 to-rosePink-400 text-white text-sm font-sans font-medium shadow-md shadow-rosePink-500/25 hover:brightness-110 active:scale-95 transition cursor-pointer"
                     >
                         <span>Baca Selengkapnya ✨</span>
                     </button>
@@ -385,9 +431,9 @@
                     Tapi jujur, aku bangga banget sama kamu. Bangga lihat kamu yang tetep jalan terus walaupun harinya lagi berat banget.
                 </p>
 
-                <!-- Highlight Quote Box dengan Bingkai Emas Tipis -->
-                <blockquote class="reveal-paragraph my-6 rounded-2xl border border-gold-500/50 bg-gold-200/25 px-6 py-5 text-center shadow-sm">
-                    <p class="font-serif italic text-lg sm:text-xl text-stone-800 leading-relaxed">
+                <!-- Highlight Quote Box dengan Bingkai Pink -->
+                <blockquote class="reveal-paragraph my-6 rounded-2xl border border-rosePink-300/45 bg-rosePink-400/10 px-6 py-5 text-center shadow-sm">
+                    <p class="font-serif italic text-lg sm:text-xl text-white leading-relaxed">
                         “I’m so proud of you, my love. Never forget that I’m always here for you, through every high and low.”
                     </p>
                 </blockquote>
@@ -400,79 +446,132 @@
                     Makasih udah mau bareng aku terus sampai sekarang. Semoga di 2027 kita makin sering ketawa, makin sabar satu sama lain, dan apa yang kamu semogakan satu per satu bisa dikabulkan.
                 </p>
 
-                <p class="reveal-paragraph font-medium text-roseGold-600">
+                <p class="reveal-paragraph font-medium text-rosePink-300">
                     Selamat Tahun Baru 2027 ya, sayang. Sayang banget sama kamu, hari ini, besok, dan seterusnya Loveuuu Cintakuuu.
                 </p>
 
                 <!-- Tanda Tangan -->
-                <div class="reveal-paragraph pt-4 border-t border-stone-300/60 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div class="reveal-paragraph pt-4 border-t border-rosePink-300/25 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                     <div>
-                        <p class="text-xs uppercase tracking-widest text-stone-500 font-sans">Selalu untukmu,</p>
-                        <p class="font-hand text-3xl text-roseGold-600">Yang paling sayang kamu</p>
+                        <p class="text-xs uppercase tracking-widest text-softPink/55 font-sans">Selalu untukmu,</p>
+                        <p class="font-hand text-3xl text-rosePink-300">Yang paling sayang kamu</p>
                     </div>
 
                     <!-- Tombol Kejutan: Peluk Erat / Panggil Aku -->
                     <button
                         id="hugBtn"
                         type="button"
-                        class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-roseGold-600 via-roseGold-500 to-gold-500 text-white font-sans text-sm font-medium shadow-lg hover:brightness-110 active:scale-95 transition cursor-pointer"
+                        class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-rosePink-600 via-rosePink-400 to-rosePink-300 text-white font-sans text-sm font-medium shadow-lg shadow-rosePink-500/25 hover:brightness-110 active:scale-95 transition cursor-pointer"
                     >
                         <span>Peluk Erat / Panggil Aku</span>
-                        <span aria-hidden="true">🤍</span>
+                        <span aria-hidden="true">🩷</span>
                     </button>
                 </div>
             </div>
         </article>
 
         <!-- =========================================================
-             GALERI POLAROID: FOTO KITA
+             GALERI POLAROID: FOTO KITA (TANPA TOMBOL GANTI FOTO)
              ========================================================= -->
         <section class="mt-16 sm:mt-20">
             <div class="text-center mb-10">
-                <p class="font-script text-2xl sm:text-3xl text-roseGold-200 mb-1">Kenangan Favorit</p>
-                <h3 class="font-serif text-3xl sm:text-4xl text-ivory">Foto Kita</h3>
-                <p class="text-sm text-ivory/65 mt-2">Klik foto untuk memperbesar</p>
+                <p class="font-script text-2xl sm:text-3xl text-rosePink-300 mb-1">Kenangan Favorit</p>
+                <h3 class="font-serif text-3xl sm:text-4xl text-white">Foto Kita</h3>
+                <p class="text-sm text-softPink/60 mt-2">Klik foto untuk memperbesar</p>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-6 items-start">
                 <!-- Polaroid 1 -->
                 <div class="polaroid-card -rotate-2 relative group">
-                    <div class="aspect-[4/5] w-full overflow-hidden rounded-sm bg-stone-200 cursor-pointer" onclick="openLightbox(0)">
-                        <img id="photo-0" src="foto1.jpeg" alt="Foto Kita 1" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                    <div class="aspect-[4/5] w-full overflow-hidden rounded-sm bg-black/60 cursor-pointer" onclick="openLightbox(0)">
+                        <img id="photo-0" src="https://placehold.co/600x750/2b0f1e/ffd6e7?text=Foto+Kita+1" alt="Foto Kita 1" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
                     </div>
-                    <p class="font-hand text-xl text-stone-700 text-center mt-3">Awal cerita kita</p>
+                    <p class="font-hand text-xl text-rosePink-200 text-center mt-3">Awal cerita kita</p>
                 </div>
 
                 <!-- Polaroid 2 -->
                 <div class="polaroid-card rotate-2 relative group sm:mt-4">
-                    <div class="aspect-[4/5] w-full overflow-hidden rounded-sm bg-stone-200 cursor-pointer" onclick="openLightbox(1)">
-                        <img id="photo-1" src="foto2.jpeg" alt="Foto Kita 2" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                    <div class="aspect-[4/5] w-full overflow-hidden rounded-sm bg-black/60 cursor-pointer" onclick="openLightbox(1)">
+                        <img id="photo-1" src="https://placehold.co/600x750/181018/ff94c2?text=Foto+Kita+2" alt="Foto Kita 2" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
                     </div>
-                    <p class="font-hand text-xl text-stone-700 text-center mt-3">Hari penuh tawa</p>
+                    <p class="font-hand text-xl text-rosePink-200 text-center mt-3">Hari penuh tawa</p>
                 </div>
 
                 <!-- Polaroid 3 -->
                 <div class="polaroid-card -rotate-1 relative group">
-                    <div class="aspect-[4/5] w-full overflow-hidden rounded-sm bg-stone-200 cursor-pointer" onclick="openLightbox(2)">
-                        <img id="photo-2" src="foto3.jpeg" alt="Foto Kita 3" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                    <div class="aspect-[4/5] w-full overflow-hidden rounded-sm bg-black/60 cursor-pointer" onclick="openLightbox(2)">
+                        <img id="photo-2" src="https://placehold.co/600x750/381326/ffd6e7?text=Foto+Kita+3" alt="Foto Kita 3" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
                     </div>
-                    <p class="font-hand text-xl text-stone-700 text-center mt-3">Kamu yang terindah</p>
+                    <p class="font-hand text-xl text-rosePink-200 text-center mt-3">Kamu yang terindah</p>
                 </div>
 
                 <!-- Polaroid 4 -->
                 <div class="polaroid-card rotate-1 relative group sm:mt-4">
-                    <div class="aspect-[4/5] w-full overflow-hidden rounded-sm bg-stone-200 cursor-pointer" onclick="openLightbox(3)">
-                        <img id="photo-3" src="foto4.jpeg" alt="Foto Kita 4" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                    <div class="aspect-[4/5] w-full overflow-hidden rounded-sm bg-black/60 cursor-pointer" onclick="openLightbox(3)">
+                        <img id="photo-3" src="https://placehold.co/600x750/140a11/f45d9b?text=Foto+Kita+4" alt="Foto Kita 4" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
                     </div>
-                    <p class="font-hand text-xl text-stone-700 text-center mt-3">Menuju 2027 bareng</p>
+                    <p class="font-hand text-xl text-rosePink-200 text-center mt-3">Menuju 2027 bareng</p>
                 </div>
             </div>
         </section>
 
-        <footer class="mt-16 text-center text-xs text-ivory/50">
+        <!-- Tombol Menuju Layar Fullscreen Buket 11 Mawar Merah -->
+        <section class="mt-16 text-center">
+            <button
+                id="openRoseBtn"
+                type="button"
+                class="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-gradient-to-r from-red-700 via-rose-600 to-rosePink-400 text-white font-sans text-sm sm:text-base font-medium shadow-xl shadow-rose-600/35 hover:brightness-110 hover:scale-105 active:scale-95 transition cursor-pointer"
+            >
+                <span>Satu hadiah kecil buat kamu...</span>
+                <span aria-hidden="true">🌹</span>
+            </button>
+        </section>
+
+        <footer class="mt-16 text-center text-xs text-softPink/45">
             Dibuat khusus dengan sepenuh hati untukmu &middot; Selamat Tahun Baru 2027 ✨
         </footer>
     </main>
+
+    <!-- =========================================================
+         LAYAR 4 (FULLSCREEN): BUKET 11 BUNGA MAWAR MERAH BESAR
+         ========================================================= -->
+    <section
+        id="roseScreen"
+        class="hidden rose-overlay fixed inset-0 z-50 flex flex-col items-center justify-between py-6 px-4 opacity-0 transition-opacity duration-700 overflow-hidden"
+    >
+        <!-- Tombol Kembali ke Surat -->
+        <button
+            id="backToLetterBtn"
+            type="button"
+            class="fixed top-5 left-5 z-50 px-4 py-2 rounded-full bg-black/55 border border-rosePink-300/35 text-rosePink-200 text-xs sm:text-sm backdrop-blur-md hover:bg-rosePink-400/20 active:scale-95 transition cursor-pointer"
+        >
+            &larr; Kembali ke Surat
+        </button>
+
+        <!-- Judul Atas -->
+        <div class="text-center z-20 mt-10 sm:mt-4">
+            <p class="text-xs uppercase tracking-[0.28em] text-rosePink-300/90 mb-1">Special For You</p>
+            <h1 class="font-serif italic text-3xl sm:text-5xl text-white">
+                Satu Buket Mawar Merah Besar
+            </h1>
+        </div>
+
+        <!-- SVG Buket 11 Mawar Merah Bercabang Besar -->
+        <div class="w-full max-w-4xl flex-1 flex items-end justify-center relative z-10 sway">
+            <svg id="gardenSvg" viewBox="0 0 800 540" class="w-full h-auto max-h-[68vh] drop-shadow-[0_0_35px_rgba(225,29,72,0.4)]">
+                <g id="stemsGroup"></g>
+                <g id="leavesGroup"></g>
+                <g id="rosesGroup"></g>
+            </svg>
+        </div>
+
+        <!-- Pesan Penutup Bawah -->
+        <div class="text-center z-20 mb-2">
+            <p class="font-hand text-2xl sm:text-3xl text-rosePink-200">
+                Selamat Tahun Baru 2027, Sayangku. Love you endlessly 🌹🩷
+            </p>
+        </div>
+    </section>
 
     <!-- =========================================================
          TOAST PESAN HANGAT: "dalem sayangku cintaku <3"
@@ -481,9 +580,9 @@
         id="hugToast"
         class="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-6 transition-all duration-500"
     >
-        <div class="glass-card px-7 py-3.5 rounded-full border border-roseGold-300/50 shadow-2xl flex items-center gap-3">
-            <span class="text-roseGold-300 text-lg">❤️</span>
-            <span class="font-serif italic text-xl text-ivory tracking-wide">dalem sayangku cintaku &lt;3</span>
+        <div class="glass-card px-7 py-3.5 rounded-full border border-rosePink-300/50 shadow-2xl flex items-center gap-3">
+            <span class="text-rosePink-300 text-lg">🩷</span>
+            <span class="font-serif italic text-xl text-white tracking-wide">dalem sayangku cintaku &lt;3</span>
         </div>
     </div>
 
@@ -492,18 +591,18 @@
          ========================================================= -->
     <div
         id="lightboxModal"
-        class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md items-center justify-center p-4"
+        class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-md items-center justify-center p-4"
         onclick="closeLightbox(event)"
     >
         <button
             type="button"
             onclick="closeLightbox(event, true)"
-            class="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white text-2xl flex items-center justify-center transition cursor-pointer"
+            class="absolute top-5 right-5 w-11 h-11 rounded-full bg-rosePink-400/20 hover:bg-rosePink-400/35 border border-rosePink-300/40 text-white text-2xl flex items-center justify-center transition cursor-pointer"
             aria-label="Tutup foto"
         >
             &times;
         </button>
-        <img id="lightboxImg" src="" alt="Perbesar Foto Kita" class="max-w-full max-h-[85vh] rounded-xl shadow-2xl border border-white/15 object-contain">
+        <img id="lightboxImg" src="" alt="Perbesar Foto Kita" class="max-w-full max-h-[85vh] rounded-xl shadow-2xl border border-rosePink-300/30 object-contain">
     </div>
 
     <!-- =========================================================
@@ -514,7 +613,7 @@
     <button
         id="musicToggle"
         type="button"
-        class="hidden fixed bottom-6 right-6 z-50 w-12 h-12 rounded-full glass-card border border-roseGold-300/50 text-ivory shadow-xl flex items-center justify-center hover:scale-105 active:scale-95 transition cursor-pointer text-lg"
+        class="hidden fixed bottom-6 right-6 z-50 w-12 h-12 rounded-full glass-card border border-rosePink-300/50 text-white shadow-xl flex items-center justify-center hover:scale-105 active:scale-95 transition cursor-pointer text-lg"
         title="Putar / Hentikan Lagu"
         aria-label="Putar atau hentikan lagu"
     >
@@ -544,6 +643,10 @@
 
         const hugBtn = document.getElementById("hugBtn");
         const hugToast = document.getElementById("hugToast");
+
+        const openRoseBtn = document.getElementById("openRoseBtn");
+        const roseScreen = document.getElementById("roseScreen");
+        const backToLetterBtn = document.getElementById("backToLetterBtn");
 
         // Konfigurasi Lagu
         const bgMusic = document.getElementById("bgMusic");
@@ -589,7 +692,7 @@
             } else {
                 errorMsg.classList.remove("hidden");
                 lockCard.classList.remove("shake");
-                void lockCard.offsetWidth; // paksa reflow agar animasi shake berulang
+                void lockCard.offsetWidth;
                 lockCard.classList.add("shake");
                 passwordInput.focus();
             }
@@ -642,9 +745,140 @@
             }, 3400);
         });
 
-        // Fungsi hujan hati melayang
+        // =========================================================
+        // LAYAR FULLSCREEN BUKET 11 BUNGA MAWAR MERAH BESAR
+        // =========================================================
+        const svgNS = "http://www.w3.org/2000/svg";
+        const stemsGroup = document.getElementById("stemsGroup");
+        const leavesGroup = document.getElementById("leavesGroup");
+        const rosesGroup = document.getElementById("rosesGroup");
+        let petalInterval = null;
+
+        function buildRoseGarden() {
+            // Reset SVG agar animasi mekar ulang setiap dibuka
+            stemsGroup.innerHTML = "";
+            leavesGroup.innerHTML = "";
+            rosesGroup.innerHTML = "";
+
+            const roses = [
+                { x: 400, y: 120, r: 52, delay: 1.5, cx1: 400, cy1: 360, cx2: 395, cy2: 240, w: 8 },
+                { x: 295, y: 165, r: 44, delay: 1.7, cx1: 400, cy1: 410, cx2: 340, cy2: 290, w: 6.5 },
+                { x: 505, y: 165, r: 44, delay: 1.8, cx1: 400, cy1: 410, cx2: 460, cy2: 290, w: 6.5 },
+                { x: 205, y: 235, r: 40, delay: 2.0, cx1: 400, cy1: 450, cx2: 280, cy2: 350, w: 5.5 },
+                { x: 595, y: 235, r: 40, delay: 2.1, cx1: 400, cy1: 450, cx2: 520, cy2: 350, w: 5.5 },
+                { x: 335, y: 235, r: 42, delay: 2.2, cx1: 400, cy1: 430, cx2: 355, cy2: 330, w: 6 },
+                { x: 465, y: 235, r: 42, delay: 2.3, cx1: 400, cy1: 430, cx2: 445, cy2: 330, w: 6 },
+                { x: 255, y: 310, r: 36, delay: 2.5, cx1: 400, cy1: 470, cx2: 310, cy2: 400, w: 5 },
+                { x: 545, y: 310, r: 36, delay: 2.6, cx1: 400, cy1: 470, cx2: 490, cy2: 400, w: 5 },
+                { x: 145, y: 315, r: 32, delay: 2.7, cx1: 400, cy1: 490, cx2: 240, cy2: 430, w: 4.5 },
+                { x: 655, y: 315, r: 32, delay: 2.8, cx1: 400, cy1: 490, cx2: 560, cy2: 430, w: 4.5 },
+            ];
+
+            // Gambar 11 tangkai bercabang dari tengah bawah
+            roses.forEach((rose, idx) => {
+                const path = document.createElementNS(svgNS, "path");
+                path.setAttribute("d", `M 400 535 C ${rose.cx1} ${rose.cy1}, ${rose.cx2} ${rose.cy2}, ${rose.x} ${rose.y}`);
+                path.setAttribute("stroke", idx % 2 === 0 ? "#2d6a4f" : "#1b4332");
+                path.setAttribute("stroke-width", rose.w);
+                path.setAttribute("class", "stem");
+                path.style.animationDelay = `${idx * 0.12}s`;
+                stemsGroup.appendChild(path);
+            });
+
+            // Gambar daun hijau
+            const leaves = [
+                [355, 380, -35, 1.3], [445, 380, 35, 1.4],
+                [295, 340, -50, 1.6], [505, 340, 50, 1.7],
+                [240, 385, -60, 1.9], [560, 385, 60, 2.0],
+                [375, 290, -25, 2.1], [425, 290, 25, 2.2],
+                [185, 345, -70, 2.3], [615, 345, 70, 2.4],
+            ];
+            leaves.forEach(([x, y, rot, delay], i) => {
+                const g = document.createElementNS(svgNS, "g");
+                g.setAttribute("class", "bloom");
+                g.style.animationDelay = `${delay}s`;
+                const leaf = document.createElementNS(svgNS, "path");
+                leaf.setAttribute("d", "M 0 0 C -22 -18, -32 -40, 0 -62 C 32 -40, 22 -18, 0 0 Z");
+                leaf.setAttribute("fill", i % 2 === 0 ? "#40916c" : "#52b788");
+                leaf.setAttribute("transform", `translate(${x}, ${y}) rotate(${rot})`);
+                g.appendChild(leaf);
+                leavesGroup.appendChild(g);
+            });
+
+            // Gambar 11 kuntum mawar merah berlapis-lapis
+            roses.forEach((rose) => {
+                const g = document.createElementNS(svgNS, "g");
+                g.setAttribute("class", "bloom");
+                g.style.animationDelay = `${rose.delay}s`;
+
+                const layers = [
+                    { dx: 0, dy: 0, s: 1, fill: "#6e0d25" },
+                    { dx: -0.28, dy: -0.18, s: 0.68, fill: "#a4133c" },
+                    { dx: 0.28, dy: -0.14, s: 0.68, fill: "#b51742" },
+                    { dx: 0, dy: 0.26, s: 0.66, fill: "#c9184a" },
+                    { dx: -0.18, dy: 0.08, s: 0.52, fill: "#e01e5a" },
+                    { dx: 0.18, dy: 0.04, s: 0.5, fill: "#ff4d6d" },
+                    { dx: 0, dy: -0.04, s: 0.36, fill: "#ff758f" },
+                    { dx: 0, dy: -0.02, s: 0.2, fill: "#800f2f" },
+                ];
+
+                layers.forEach((l) => {
+                    const c = document.createElementNS(svgNS, "circle");
+                    c.setAttribute("cx", rose.x + l.dx * rose.r);
+                    c.setAttribute("cy", rose.y + l.dy * rose.r);
+                    c.setAttribute("r", rose.r * l.s);
+                    c.setAttribute("fill", l.fill);
+                    g.appendChild(c);
+                });
+
+                rosesGroup.appendChild(g);
+            });
+        }
+
+        function startFallingPetals() {
+            stopFallingPetals();
+            petalInterval = setInterval(() => {
+                const el = document.createElement("span");
+                el.className = "petal-fall";
+                el.textContent = Math.random() > 0.35 ? "🌹" : "🩷";
+                el.style.left = Math.random() * 98 + "vw";
+                el.style.fontSize = 14 + Math.random() * 14 + "px";
+                el.style.animationDuration = 4.5 + Math.random() * 4 + "s";
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 9000);
+            }, 550);
+        }
+
+        function stopFallingPetals() {
+            if (petalInterval) {
+                clearInterval(petalInterval);
+                petalInterval = null;
+            }
+            document.querySelectorAll(".petal-fall").forEach((el) => el.remove());
+        }
+
+        openRoseBtn.addEventListener("click", () => {
+            buildRoseGarden();
+            roseScreen.classList.remove("hidden");
+            requestAnimationFrame(() => {
+                roseScreen.classList.remove("opacity-0");
+            });
+            document.body.style.overflow = "hidden";
+            startFallingPetals();
+        });
+
+        backToLetterBtn.addEventListener("click", () => {
+            roseScreen.classList.add("opacity-0");
+            stopFallingPetals();
+            setTimeout(() => {
+                roseScreen.classList.add("hidden");
+                document.body.style.overflow = "";
+            }, 700);
+        });
+
+        // Fungsi hujan hati melayang (nuansa pink & putih)
         function spawnHeartRain(count = 20) {
-            const symbols = ["❤️", "💖", "💗", "✨", "🤍"];
+            const symbols = ["🩷", "💖", "💗", "🖤", "✨"];
             for (let i = 0; i < count; i++) {
                 const heart = document.createElement("span");
                 heart.className = "floating-heart";
@@ -680,7 +914,7 @@
         }
 
         // =========================================================
-        // CANVAS BINTANG BERKELIP & KEMBANG API PASTEL LEMBUT
+        // CANVAS BINTANG BERKELIP & KEMBANG API PINK-PUTIH
         // =========================================================
         const canvas = document.getElementById("skyCanvas");
         const ctx = canvas.getContext("2d");
@@ -700,7 +934,7 @@
         }
 
         function createFirework(x, y) {
-            const colors = ["#fad7dc", "#fef0c7", "#f0b8c1", "#e8c166", "#d9c2f0"];
+            const colors = ["#ffc2dc", "#ff94c2", "#f45d9b", "#ffd6e7", "#ffffff"];
             const count = 34;
             for (let i = 0; i < count; i++) {
                 const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
@@ -731,11 +965,11 @@
         function animateSky() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-            // Gambar bintang berkelip
+            // Gambar bintang berkelip bernuansa soft pink-white
             for (const s of stars) {
                 s.alpha += s.speed;
                 const twinkle = 0.25 + Math.abs(Math.sin(s.alpha)) * 0.7;
-                ctx.fillStyle = `rgba(255, 244, 224, ${twinkle})`;
+                ctx.fillStyle = `rgba(255, 224, 238, ${twinkle})`;
                 ctx.beginPath();
                 ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
                 ctx.fill();
@@ -746,7 +980,7 @@
                 const p = particles[i];
                 p.x += p.vx;
                 p.y += p.vy;
-                p.vy += 0.025; // gravitasi lembut
+                p.vy += 0.025;
                 p.alpha -= p.decay;
 
                 if (p.alpha <= 0) {
@@ -769,7 +1003,6 @@
         window.addEventListener("load", () => {
             resizeCanvas();
             animateSky();
-            // Kembang api pastel halus sesekali di latar belakang
             setInterval(() => {
                 if (Math.random() > 0.4) {
                     createFirework(
