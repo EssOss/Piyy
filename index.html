@@ -238,7 +238,7 @@
         /* Kartu Polaroid */
         .polaroid-card {
             background: #fdfaf5;
-            padding: 12px 12px 46px 12px;
+            padding: 12px 12px 26px 12px;
             border-radius: 6px;
             box-shadow: 0 18px 36px rgba(0, 0, 0, 0.38);
             transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
@@ -431,64 +431,40 @@
             <div class="text-center mb-10">
                 <p class="font-script text-2xl sm:text-3xl text-roseGold-200 mb-1">Kenangan Favorit</p>
                 <h3 class="font-serif text-3xl sm:text-4xl text-ivory">Foto Kita</h3>
-                <p class="text-sm text-ivory/65 mt-2">Klik foto untuk memperbesar, atau tekan “Ganti Foto” untuk unggah foto asli dari HP/laptop</p>
+                <p class="text-sm text-ivory/65 mt-2">Klik foto untuk memperbesar</p>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-6 items-start">
                 <!-- Polaroid 1 -->
                 <div class="polaroid-card -rotate-2 relative group">
                     <div class="aspect-[4/5] w-full overflow-hidden rounded-sm bg-stone-200 cursor-pointer" onclick="openLightbox(0)">
-                        <img id="photo-0" src="foto1.jpg" alt="Foto Kita 1" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                        <img id="photo-0" src="foto1.jpeg" alt="Foto Kita 1" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
                     </div>
                     <p class="font-hand text-xl text-stone-700 text-center mt-3">Awal cerita kita</p>
-                    <label class="mt-2 block text-center">
-                        <input type="file" accept="image/*" class="hidden" onchange="handlePhotoUpload(event, 0)">
-                        <span class="inline-block text-[11px] font-sans font-medium text-roseGold-600 bg-roseGold-200/40 hover:bg-roseGold-200/70 px-3 py-1 rounded-full cursor-pointer transition">
-                            Ganti Foto
-                        </span>
-                    </label>
                 </div>
 
                 <!-- Polaroid 2 -->
                 <div class="polaroid-card rotate-2 relative group sm:mt-4">
                     <div class="aspect-[4/5] w-full overflow-hidden rounded-sm bg-stone-200 cursor-pointer" onclick="openLightbox(1)">
-                        <img id="photo-1" src="foto2.jpg" alt="Foto Kita 2" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                        <img id="photo-1" src="foto2.jpeg" alt="Foto Kita 2" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
                     </div>
                     <p class="font-hand text-xl text-stone-700 text-center mt-3">Hari penuh tawa</p>
-                    <label class="mt-2 block text-center">
-                        <input type="file" accept="image/*" class="hidden" onchange="handlePhotoUpload(event, 1)">
-                        <span class="inline-block text-[11px] font-sans font-medium text-roseGold-600 bg-roseGold-200/40 hover:bg-roseGold-200/70 px-3 py-1 rounded-full cursor-pointer transition">
-                            Ganti Foto
-                        </span>
-                    </label>
                 </div>
 
                 <!-- Polaroid 3 -->
                 <div class="polaroid-card -rotate-1 relative group">
                     <div class="aspect-[4/5] w-full overflow-hidden rounded-sm bg-stone-200 cursor-pointer" onclick="openLightbox(2)">
-                        <img id="photo-2" src="foto3.jpg" alt="Foto Kita 3" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                        <img id="photo-2" src="foto3.jpeg" alt="Foto Kita 3" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
                     </div>
                     <p class="font-hand text-xl text-stone-700 text-center mt-3">Kamu yang terindah</p>
-                    <label class="mt-2 block text-center">
-                        <input type="file" accept="image/*" class="hidden" onchange="handlePhotoUpload(event, 2)">
-                        <span class="inline-block text-[11px] font-sans font-medium text-roseGold-600 bg-roseGold-200/40 hover:bg-roseGold-200/70 px-3 py-1 rounded-full cursor-pointer transition">
-                            Ganti Foto
-                        </span>
-                    </label>
                 </div>
 
                 <!-- Polaroid 4 -->
                 <div class="polaroid-card rotate-1 relative group sm:mt-4">
                     <div class="aspect-[4/5] w-full overflow-hidden rounded-sm bg-stone-200 cursor-pointer" onclick="openLightbox(3)">
-                        <img id="photo-3" src="foto4.jpg" alt="Foto Kita 4" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                        <img id="photo-3" src="foto4.jpeg" alt="Foto Kita 4" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
                     </div>
                     <p class="font-hand text-xl text-stone-700 text-center mt-3">Menuju 2027 bareng</p>
-                    <label class="mt-2 block text-center">
-                        <input type="file" accept="image/*" class="hidden" onchange="handlePhotoUpload(event, 3)">
-                        <span class="inline-block text-[11px] font-sans font-medium text-roseGold-600 bg-roseGold-200/40 hover:bg-roseGold-200/70 px-3 py-1 rounded-full cursor-pointer transition">
-                            Ganti Foto
-                        </span>
-                    </label>
                 </div>
             </div>
         </section>
@@ -683,39 +659,8 @@
         }
 
         // =========================================================
-        // GALERI POLAROID: UPLOAD + SIMPAN DI LOCALSTORAGE + LIGHTBOX
+        // LIGHTBOX FOTO POLAROID
         // =========================================================
-        function loadSavedPhotos() {
-            for (let i = 0; i < 4; i++) {
-                try {
-                    const saved = localStorage.getItem(`newyear2027_photo_${i}`);
-                    if (saved) {
-                        const imgEl = document.getElementById(`photo-${i}`);
-                        if (imgEl) imgEl.src = saved;
-                    }
-                } catch (err) {
-                    // Abaikan jika storage penuh atau diblokir
-                }
-            }
-        }
-
-        function handlePhotoUpload(event, index) {
-            const file = event.target.files?.[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function (e) {
-                const dataUrl = e.target.result;
-                const imgEl = document.getElementById(`photo-${index}`);
-                if (imgEl) imgEl.src = dataUrl;
-                try {
-                    localStorage.setItem(`newyear2027_photo_${index}`, dataUrl);
-                } catch (err) {
-                    // Tetap tampil meski ukuran gambar terlalu besar untuk localStorage
-                }
-            };
-            reader.readAsDataURL(file);
-        }
-
         const lightboxModal = document.getElementById("lightboxModal");
         const lightboxImg = document.getElementById("lightboxImg");
 
@@ -823,7 +768,6 @@
         window.addEventListener("resize", resizeCanvas);
         window.addEventListener("load", () => {
             resizeCanvas();
-            loadSavedPhotos();
             animateSky();
             // Kembang api pastel halus sesekali di latar belakang
             setInterval(() => {
