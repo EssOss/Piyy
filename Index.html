@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Sayangku, Sebelum 2027 Dimulai ✨</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Playfair Display, Caveat, Dancing Script, Lora & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Dancing+Script:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        lora: ['"Lora"', 'Georgia', 'serif'],
+                        hand: ['"Caveat"', '"Dancing Script"', 'cursive'],
+                        script: ['"Dancing Script"', 'cursive'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        midnight: '#0c0c1d',
+                        charcoalPurple: '#1e162e',
+                        ivory: '#faf5eb',
+                        ivorySoft: '#f2eadb',
+                        gold: {
+                            200: '#fef0c7',
+                            300: '#f7dc94',
+                            400: '#e8c166',
+                            500: '#cfa042',
+                        },
+                        roseGold: {
+                            200: '#fad7dc',
+                            300: '#f0b8c1',
+                            400: '#d88292',
+                            500: '#b9586b',
+                            600: '#8d3547',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Latar malam tahun baru yang lembut & hangat */
+        body {
+            background: radial-gradient(circle at 20% 20%, #2a1d42 0%, #161229 45%, #0c0c1d 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #f8f1e7;
+        }
+
+        /* Bokeh emas hangat di latar belakang */
+        .bokeh-orb {
+            position: fixed;
+            border-radius: 9999px;
+            filter: blur(55px);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.22;
+            animation: floatOrb 12s ease-in-out infinite alternate;
+        }
+
+        @keyframes floatOrb {
+            0% { transform: translateY(0px) translateX(0px) scale(1); }
+            100% { transform: translateY(-28px) translateX(18px) scale(1.08); }
+        }
+
+        /* Animasi getar manis saat password salah */
+        @keyframes gentleShake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-8px); }
+            40% { transform: translateX(8px); }
+            60% { transform: translateX(-5px); }
+            80% { transform: translateX(5px); }
+        }
+        .shake {
+            animation: gentleShake 0.45s ease-in-out;
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(24, 19, 42, 0.58);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(240, 184, 193, 0.28);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        }
+
+        /* Gaya Amplop 3D */
+        .envelope-wrapper {
+            perspective: 1200px;
+        }
+        .envelope-3d {
+            position: relative;
+            width: min(92vw, 390px);
+            height: 250px;
+            background: linear-gradient(145deg, #f3e8d6, #e6d6be);
+            border-radius: 14px;
+            box-shadow: 0 24px 55px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(185, 138, 102, 0.25);
+            transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease;
+        }
+        .envelope-3d:hover .wax-seal {
+            transform: translate(-50%, -50%) scale(1.08);
+        }
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 55%;
+            background: linear-gradient(180deg, #ede0cb 0%, #dfc9aa 100%);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            transform-origin: top center;
+            transition: transform 0.85s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 4;
+            border-top-left-radius: 14px;
+            border-top-right-radius: 14px;
+            filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.15));
+        }
+        .envelope-pocket-left {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #f7efe2 0%, #eadbc5 100%);
+            clip-path: polygon(0 0, 50% 52%, 0 100%);
+            z-index: 3;
+            border-radius: 14px;
+        }
+        .envelope-pocket-right {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(225deg, #f6eee0 0%, #e5d4bb 100%);
+            clip-path: polygon(100% 0, 50% 52%, 100% 100%);
+            z-index: 3;
+            border-radius: 14px;
+        }
+        .envelope-pocket-bottom {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(0deg, #e8d8c0 0%, #f7f0e4 100%);
+            clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+            z-index: 3;
+            border-radius: 14px;
+        }
+        .envelope-letter-preview {
+            position: absolute;
+            left: 7%;
+            right: 7%;
+            bottom: 8px;
+            height: 82%;
+            background: #faf5eb;
+            border-radius: 10px;
+            z-index: 2;
+            padding: 18px;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+            transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+        }
+        .envelope-open .envelope-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+        .envelope-open .envelope-letter-preview {
+            transform: translateY(-105px);
+        }
+        .wax-seal {
+            position: absolute;
+            top: 52%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 68px;
+            height: 68px;
+            border-radius: 9999px;
+            background: radial-gradient(circle at 30% 30%, #e8a4b0 0%, #b9586b 55%, #7d2d3d 100%);
+            box-shadow: 0 8px 22px rgba(125, 45, 61, 0.55), inset 0 2px 5px rgba(255, 255, 255, 0.35), inset 0 -4px 8px rgba(60, 15, 25, 0.4);
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.3s ease, opacity 0.45s ease;
+        }
+        .envelope-open .wax-seal {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.5);
+            pointer-events: none;
+        }
+
+        /* Animasi kertas surat */
+        .paper-texture {
+            background-color: #faf5eb;
+            background-image:
+                radial-gradient(rgba(185, 138, 102, 0.08) 1px, transparent 0),
+                linear-gradient(180deg, rgba(255,255,255,0.6) 0%, rgba(242,234,219,0.5) 100%);
+            background-size: 20px 20px, 100% 100%;
+        }
+
+        /* Fade-in bertahap untuk paragraf surat */
+        .reveal-paragraph {
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity 0.85s ease, transform 0.85s ease;
+            display: none;
+        }
+        .reveal-paragraph.show {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hujan hati melayang */
+        @keyframes heartFall {
+            0% {
+                transform: translateY(-10vh) scale(0.7) rotate(0deg);
+                opacity: 0;
+            }
+            15% { opacity: 1; }
+            85% { opacity: 0.9; }
+            100% {
+                transform: translateY(105vh) scale(1.25) rotate(25deg);
+                opacity: 0;
+            }
+        }
+        .floating-heart {
+            position: fixed;
+            top: -5vh;
+            pointer-events: none;
+            z-index: 60;
+            animation: heartFall linear forwards;
+        }
+
+        /* Kartu Polaroid */
+        .polaroid-card {
+            background: #fdfaf5;
+            padding: 12px 12px 46px 12px;
+            border-radius: 6px;
+            box-shadow: 0 18px 36px rgba(0, 0, 0, 0.38);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+        }
+        .polaroid-card:hover {
+            transform: translateY(-8px) rotate(0deg) scale(1.03) !important;
+            box-shadow: 0 26px 48px rgba(0, 0, 0, 0.5);
+            z-index: 10;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-roseGold-300/40 selection:text-gold-200">
+
+    <!-- Canvas Kembang Api & Bintang Berkelip -->
+    <canvas id="skyCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Ornamen Bokeh Emas Lembut -->
+    <div class="bokeh-orb w-72 h-72 bg-gold-400 top-[-40px] left-[-60px]"></div>
+    <div class="bokeh-orb w-96 h-96 bg-roseGold-400 bottom-[-80px] right-[-60px]" style="animation-delay: 2s;"></div>
+    <div class="bokeh-orb w-64 h-64 bg-purple-500 top-[40%] left-[60%]" style="animation-delay: 4s;"></div>
+
+    <!-- =========================================================
+         LAYAR 1: PASSWORD LOCK SCREEN (TANGGAL JADIAN 01112026)
+         ========================================================= -->
+    <section id="lockScreen" class="relative z-20 min-h-screen w-full flex items-center justify-center px-4 py-10 transition-all duration-700">
+        <div id="lockCard" class="glass-card w-full max-w-md rounded-3xl p-7 sm:p-9 text-center">
+            <div class="mx-auto mb-5 w-16 h-16 rounded-full bg-gradient-to-br from-roseGold-300/30 to-gold-300/20 border border-roseGold-300/40 flex items-center justify-center shadow-lg">
+                <svg class="w-7 h-7 text-roseGold-200" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+                </svg>
+            </div>
+
+            <p class="text-xs uppercase tracking-[0.28em] text-gold-300/90 mb-2">Menuju 2027</p>
+            <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-ivory mb-3">
+                Sebuah Surat untukmu ✨
+            </h1>
+            <p class="text-sm text-ivory/75 leading-relaxed mb-6">
+                Masukkan tanggal jadian kita ya sayang<br>
+                <span class="text-roseGold-200/90 text-xs">(Format: DDMMYYYY)</span>
+            </p>
+
+            <form id="passwordForm" class="space-y-4">
+                <div>
+                    <input
+                        id="passwordInput"
+                        type="password"
+                        inputmode="numeric"
+                        maxlength="8"
+                        placeholder="Contoh: 01012026"
+                        autocomplete="off"
+                        class="w-full text-center tracking-[0.35em] text-lg font-medium py-3.5 px-4 rounded-2xl bg-white/10 border border-roseGold-300/35 text-ivory placeholder:text-ivory/35 placeholder:tracking-normal focus:outline-none focus:ring-2 focus:ring-roseGold-300/70 focus:border-roseGold-300 transition"
+                    />
+                </div>
+
+                <p id="errorMsg" class="hidden text-sm text-roseGold-200 bg-roseGold-500/20 border border-roseGold-300/30 rounded-xl py-2.5 px-3">
+                    Coba diingat lagi tanggal jadian kita ya sayang ❤️
+                </p>
+
+                <button
+                    type="submit"
+                    class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-roseGold-500 via-roseGold-400 to-gold-400 text-white font-medium shadow-lg shadow-roseGold-600/30 hover:brightness-110 active:scale-[0.98] transition cursor-pointer"
+                >
+                    Buka Suratnya 💌
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         LAYAR 2: AMPLOP SURAT CINTA 3D
+         ========================================================= -->
+    <section id="envelopeScreen" class="hidden relative z-20 min-h-screen w-full flex flex-col items-center justify-center px-4 py-12 opacity-0 transition-opacity duration-700">
+        <div class="text-center mb-10 max-w-md">
+            <p class="font-script text-2xl sm:text-3xl text-roseGold-200 mb-1">Untuk Sayangku yang paling berharga</p>
+            <h2 class="font-serif text-3xl sm:text-4xl text-ivory">Klik segel hatinya ya ✨</h2>
+        </div>
+
+        <div class="envelope-wrapper">
+            <div id="envelopeBox" class="envelope-3d">
+                <div class="envelope-letter-preview flex flex-col items-center justify-start text-center">
+                    <span class="text-xs uppercase tracking-[0.2em] text-roseGold-500/80 mb-1">Tahun Baru 2027</span>
+                    <p class="font-hand text-2xl text-stone-700">Hai sayangku...</p>
+                </div>
+                <div class="envelope-flap"></div>
+                <div class="envelope-pocket-left"></div>
+                <div class="envelope-pocket-right"></div>
+                <div class="envelope-pocket-bottom"></div>
+
+                <!-- Segel Lilin Hati Rose Gold -->
+                <button id="waxSealBtn" type="button" class="wax-seal" aria-label="Buka amplop surat cinta">
+                    <svg class="w-8 h-8 text-ivory drop-shadow" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <p class="mt-8 text-xs text-ivory/60 tracking-wide">Sentuh hati di tengah amplop untuk membuka</p>
+    </section>
+
+    <!-- =========================================================
+         LAYAR 3: ISI SURAT CINTA + GALERI FOTO KITA (POLAROID)
+         ========================================================= -->
+    <main id="letterScreen" class="hidden relative z-20 w-full max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16 opacity-0 transition-opacity duration-1000">
+        <!-- Header Kecil -->
+        <div class="text-center mb-8 sm:mb-10">
+            <span class="inline-block px-4 py-1.5 rounded-full bg-white/10 border border-gold-300/30 text-xs uppercase tracking-[0.25em] text-gold-200 mb-3">
+                31 Desember 2026 &rarr; 2027
+            </span>
+            <h2 class="font-serif text-3xl sm:text-5xl text-ivory">Selamat Tahun Baru, Sayangku</h2>
+        </div>
+
+        <!-- Kertas Surat Cinta -->
+        <article class="paper-texture text-stone-800 rounded-3xl p-6 sm:p-11 md:p-12 shadow-2xl border border-gold-300/40 relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-roseGold-400 via-gold-400 to-roseGold-400"></div>
+
+            <div class="font-lora text-[16px] sm:text-[17.5px] leading-[1.9] space-y-5 max-w-2xl mx-auto">
+                <!-- Bagian Pembuka (Langsung Tampil) -->
+                <p class="font-serif italic text-xl sm:text-2xl text-roseGold-600 font-semibold">
+                    Hai sayangku, duniaku, cantikku, istriku...
+                </p>
+
+                <p>
+                    Gak kerasa ya, 2026 udah mau selesai aja. Sebelum masuk 2027, aku cuma pengen bilang makasih banget sama kamu.
+                </p>
+
+                <!-- Tombol Baca Selengkapnya -->
+                <div id="readMoreWrap" class="pt-2 pb-1 text-center">
+                    <button
+                        id="readMoreBtn"
+                        type="button"
+                        class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-roseGold-500 to-roseGold-400 text-white text-sm font-sans font-medium shadow-md hover:shadow-lg hover:brightness-105 active:scale-95 transition cursor-pointer"
+                    >
+                        <span>Baca Selengkapnya ✨</span>
+                    </button>
+                </div>
+
+                <!-- Paragraf Lanjutan (Muncul Bertahap) -->
+                <p class="reveal-paragraph">
+                    Makasih udah bertahan sejauh ini. Aku tahu kok sepanjang tahun ini banyak banget hal yang bikin kamu capek, stres, bahkan mungkin pengen nangis tapi ditahan sendiri biar kelihatan kuat. Kadang aku juga ngerasa masih kurang peka, masih suka bikin kamu kesel, atau belum selalu bisa nenangin kamu dengan cara yang paling pas. Maaf ya sayang buat itu.
+                </p>
+
+                <p class="reveal-paragraph">
+                    Tapi jujur, aku bangga banget sama kamu. Bangga lihat kamu yang tetep jalan terus walaupun harinya lagi berat banget.
+                </p>
+
+                <!-- Highlight Quote Box dengan Bingkai Emas Tipis -->
+                <blockquote class="reveal-paragraph my-6 rounded-2xl border border-gold-500/50 bg-gold-200/25 px-6 py-5 text-center shadow-sm">
+                    <p class="font-serif italic text-lg sm:text-xl text-stone-800 leading-relaxed">
+                        “I’m so proud of you, my love. Never forget that I’m always here for you, through every high and low.”
+                    </p>
+                </blockquote>
+
+                <p class="reveal-paragraph">
+                    Buat 2027 nanti, kamu gak harus selalu kelihatan kuat di depan aku. Kalau capek ya istirahat, kalau sedih ya cerita, kalau butuh peluk ya bilang aja. Kamu gak harus nanggung semuanya sendirian, soalnya sekarang ada aku—dan aku selalu mengusahakan yang terbaik buat kamu. Oh iya, kalau lagi marah boleh kok, tapi jangan larut-larut ya sayang.
+                </p>
+
+                <p class="reveal-paragraph">
+                    Makasih udah mau bareng aku terus sampai sekarang. Semoga di 2027 kita makin sering ketawa, makin sabar satu sama lain, dan apa yang kamu semogakan satu per satu bisa dikabulkan.
+                </p>
+
+                <p class="reveal-paragraph font-medium text-roseGold-600">
+                    Selamat Tahun Baru 2027 ya, sayang. Sayang banget sama kamu, hari ini, besok, dan seterusnya Loveuuu Cintakuuu.
+                </p>
+
+                <!-- Tanda Tangan -->
+                <div class="reveal-paragraph pt-4 border-t border-stone-300/60 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                    <div>
+                        <p class="text-xs uppercase tracking-widest text-stone-500 font-sans">Selalu untukmu,</p>
+                        <p class="font-hand text-3xl text-roseGold-600">Yang paling sayang kamu</p>
+                    </div>
+
+                    <!-- Tombol Kejutan: Peluk Erat / Panggil Aku -->
+                    <button
+                        id="hugBtn"
+                        type="button"
+                        class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-roseGold-600 via-roseGold-500 to-gold-500 text-white font-sans text-sm font-medium shadow-lg hover:brightness-110 active:scale-95 transition cursor-pointer"
+                    >
+                        <span>Peluk Erat / Panggil Aku</span>
+                        <span aria-hidden="true">🤍</span>
+                    </button>
+                </div>
+            </div>
+        </article>
+
+        <!-- =========================================================
+             GALERI POLAROID: FOTO KITA
+             ========================================================= -->
+        <section class="mt-16 sm:mt-20">
+            <div class="text-center mb-10">
+                <p class="font-script text-2xl sm:text-3xl text-roseGold-200 mb-1">Kenangan Favorit</p>
+                <h3 class="font-serif text-3xl sm:text-4xl text-ivory">Foto Kita</h3>
+                <p class="text-sm text-ivory/65 mt-2">Klik foto untuk memperbesar, atau tekan “Ganti Foto” untuk unggah foto asli dari HP/laptop</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-6 items-start">
+                <!-- Polaroid 1 -->
+                <div class="polaroid-card -rotate-2 relative group">
+                    <div class="aspect-[4/5] w-full overflow-hidden rounded-sm bg-stone-200 cursor-pointer" onclick="openLightbox(0)">
+                        <img id="photo-0" src="foto1.jpg" alt="Foto Kita 1" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                    </div>
+                    <p class="font-hand text-xl text-stone-700 text-center mt-3">Awal cerita kita</p>
+                    <label class="mt-2 block text-center">
+                        <input type="file" accept="image/*" class="hidden" onchange="handlePhotoUpload(event, 0)">
+                        <span class="inline-block text-[11px] font-sans font-medium text-roseGold-600 bg-roseGold-200/40 hover:bg-roseGold-200/70 px-3 py-1 rounded-full cursor-pointer transition">
+                            Ganti Foto
+                        </span>
+                    </label>
+                </div>
+
+                <!-- Polaroid 2 -->
+                <div class="polaroid-card rotate-2 relative group sm:mt-4">
+                    <div class="aspect-[4/5] w-full overflow-hidden rounded-sm bg-stone-200 cursor-pointer" onclick="openLightbox(1)">
+                        <img id="photo-1" src="foto2.jpg" alt="Foto Kita 2" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                    </div>
+                    <p class="font-hand text-xl text-stone-700 text-center mt-3">Hari penuh tawa</p>
+                    <label class="mt-2 block text-center">
+                        <input type="file" accept="image/*" class="hidden" onchange="handlePhotoUpload(event, 1)">
+                        <span class="inline-block text-[11px] font-sans font-medium text-roseGold-600 bg-roseGold-200/40 hover:bg-roseGold-200/70 px-3 py-1 rounded-full cursor-pointer transition">
+                            Ganti Foto
+                        </span>
+                    </label>
+                </div>
+
+                <!-- Polaroid 3 -->
+                <div class="polaroid-card -rotate-1 relative group">
+                    <div class="aspect-[4/5] w-full overflow-hidden rounded-sm bg-stone-200 cursor-pointer" onclick="openLightbox(2)">
+                        <img id="photo-2" src="foto3.jpg" alt="Foto Kita 3" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                    </div>
+                    <p class="font-hand text-xl text-stone-700 text-center mt-3">Kamu yang terindah</p>
+                    <label class="mt-2 block text-center">
+                        <input type="file" accept="image/*" class="hidden" onchange="handlePhotoUpload(event, 2)">
+                        <span class="inline-block text-[11px] font-sans font-medium text-roseGold-600 bg-roseGold-200/40 hover:bg-roseGold-200/70 px-3 py-1 rounded-full cursor-pointer transition">
+                            Ganti Foto
+                        </span>
+                    </label>
+                </div>
+
+                <!-- Polaroid 4 -->
+                <div class="polaroid-card rotate-1 relative group sm:mt-4">
+                    <div class="aspect-[4/5] w-full overflow-hidden rounded-sm bg-stone-200 cursor-pointer" onclick="openLightbox(3)">
+                        <img id="photo-3" src="foto4.jpg" alt="Foto Kita 4" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                    </div>
+                    <p class="font-hand text-xl text-stone-700 text-center mt-3">Menuju 2027 bareng</p>
+                    <label class="mt-2 block text-center">
+                        <input type="file" accept="image/*" class="hidden" onchange="handlePhotoUpload(event, 3)">
+                        <span class="inline-block text-[11px] font-sans font-medium text-roseGold-600 bg-roseGold-200/40 hover:bg-roseGold-200/70 px-3 py-1 rounded-full cursor-pointer transition">
+                            Ganti Foto
+                        </span>
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <footer class="mt-16 text-center text-xs text-ivory/50">
+            Dibuat khusus dengan sepenuh hati untukmu &middot; Selamat Tahun Baru 2027 ✨
+        </footer>
+    </main>
+
+    <!-- =========================================================
+         TOAST PESAN HANGAT: "dalem sayangku cintaku <3"
+         ========================================================= -->
+    <div
+        id="hugToast"
+        class="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-6 transition-all duration-500"
+    >
+        <div class="glass-card px-7 py-3.5 rounded-full border border-roseGold-300/50 shadow-2xl flex items-center gap-3">
+            <span class="text-roseGold-300 text-lg">❤️</span>
+            <span class="font-serif italic text-xl text-ivory tracking-wide">dalem sayangku cintaku &lt;3</span>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         LIGHTBOX FULLSCREEN FOTO POLAROID
+         ========================================================= -->
+    <div
+        id="lightboxModal"
+        class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md items-center justify-center p-4"
+        onclick="closeLightbox(event)"
+    >
+        <button
+            type="button"
+            onclick="closeLightbox(event, true)"
+            class="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white text-2xl flex items-center justify-center transition cursor-pointer"
+            aria-label="Tutup foto"
+        >
+            &times;
+        </button>
+        <img id="lightboxImg" src="" alt="Perbesar Foto Kita" class="max-w-full max-h-[85vh] rounded-xl shadow-2xl border border-white/15 object-contain">
+    </div>
+
+    <!-- =========================================================
+         PEMUTAR LAGU (lagu.mp3) & TOMBOL MELAYANG
+         ========================================================= -->
+    <audio id="bgMusic" src="lagu.mp3" loop preload="auto"></audio>
+
+    <button
+        id="musicToggle"
+        type="button"
+        class="hidden fixed bottom-6 right-6 z-50 w-12 h-12 rounded-full glass-card border border-roseGold-300/50 text-ivory shadow-xl flex items-center justify-center hover:scale-105 active:scale-95 transition cursor-pointer text-lg"
+        title="Putar / Hentikan Lagu"
+        aria-label="Putar atau hentikan lagu"
+    >
+        🎵
+    </button>
+
+    <script>
+        // =========================================================
+        // KONFIGURASI PASSWORD TANGGAL JADIAN (1 NOVEMBER 2026)
+        // =========================================================
+        const CORRECT_DATE = "01112026";
+
+        const lockScreen = document.getElementById("lockScreen");
+        const lockCard = document.getElementById("lockCard");
+        const passwordForm = document.getElementById("passwordForm");
+        const passwordInput = document.getElementById("passwordInput");
+        const errorMsg = document.getElementById("errorMsg");
+
+        const envelopeScreen = document.getElementById("envelopeScreen");
+        const envelopeBox = document.getElementById("envelopeBox");
+        const waxSealBtn = document.getElementById("waxSealBtn");
+
+        const letterScreen = document.getElementById("letterScreen");
+        const readMoreBtn = document.getElementById("readMoreBtn");
+        const readMoreWrap = document.getElementById("readMoreWrap");
+        const revealParagraphs = document.querySelectorAll(".reveal-paragraph");
+
+        const hugBtn = document.getElementById("hugBtn");
+        const hugToast = document.getElementById("hugToast");
+
+        // Konfigurasi Lagu
+        const bgMusic = document.getElementById("bgMusic");
+        const musicToggle = document.getElementById("musicToggle");
+
+        musicToggle.addEventListener("click", () => {
+            if (bgMusic.paused) {
+                bgMusic.play().catch(() => {});
+                musicToggle.textContent = "🎵";
+            } else {
+                bgMusic.pause();
+                musicToggle.textContent = "🔇";
+            }
+        });
+
+        // Submit Password
+        passwordForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const val = passwordInput.value.trim();
+
+            if (val === CORRECT_DATE) {
+                errorMsg.classList.add("hidden");
+                launchFireworkBurst(window.innerWidth / 2, window.innerHeight * 0.4, 3);
+                spawnHeartRain(18);
+
+                // Putar lagu otomatis saat password benar
+                musicToggle.classList.remove("hidden");
+                bgMusic.volume = 0.5;
+                bgMusic.play().then(() => {
+                    musicToggle.textContent = "🎵";
+                }).catch(() => {
+                    musicToggle.textContent = "🔇";
+                });
+
+                lockScreen.classList.add("opacity-0", "pointer-events-none");
+                setTimeout(() => {
+                    lockScreen.classList.add("hidden");
+                    envelopeScreen.classList.remove("hidden");
+                    requestAnimationFrame(() => {
+                        envelopeScreen.classList.remove("opacity-0");
+                    });
+                }, 700);
+            } else {
+                errorMsg.classList.remove("hidden");
+                lockCard.classList.remove("shake");
+                void lockCard.offsetWidth; // paksa reflow agar animasi shake berulang
+                lockCard.classList.add("shake");
+                passwordInput.focus();
+            }
+        });
+
+        // Klik Segel Lilin Amplop 3D
+        let envelopeOpened = false;
+        waxSealBtn.addEventListener("click", () => {
+            if (envelopeOpened) return;
+            envelopeOpened = true;
+            envelopeBox.classList.add("envelope-open");
+            launchFireworkBurst(window.innerWidth / 2, window.innerHeight * 0.42, 4);
+            spawnHeartRain(20);
+
+            setTimeout(() => {
+                envelopeScreen.classList.add("opacity-0");
+                setTimeout(() => {
+                    envelopeScreen.classList.add("hidden");
+                    letterScreen.classList.remove("hidden");
+                    requestAnimationFrame(() => {
+                        letterScreen.classList.remove("opacity-0");
+                    });
+                }, 650);
+            }, 1050);
+        });
+
+        // Efek muncul bertahap per paragraf saat klik "Baca Selengkapnya ✨"
+        readMoreBtn.addEventListener("click", () => {
+            readMoreWrap.classList.add("hidden");
+            revealParagraphs.forEach((el, idx) => {
+                setTimeout(() => {
+                    el.style.display = "block";
+                    requestAnimationFrame(() => {
+                        el.classList.add("show");
+                    });
+                }, idx * 450);
+            });
+        });
+
+        // Tombol Kejutan "Peluk Erat / Panggil Aku"
+        let toastTimer = null;
+        hugBtn.addEventListener("click", () => {
+            spawnHeartRain(28);
+            launchFireworkBurst(window.innerWidth / 2, window.innerHeight * 0.35, 2);
+
+            hugToast.classList.remove("opacity-0", "translate-y-6");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                hugToast.classList.add("opacity-0", "translate-y-6");
+            }, 3400);
+        });
+
+        // Fungsi hujan hati melayang
+        function spawnHeartRain(count = 20) {
+            const symbols = ["❤️", "💖", "💗", "✨", "🤍"];
+            for (let i = 0; i < count; i++) {
+                const heart = document.createElement("span");
+                heart.className = "floating-heart";
+                heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                heart.style.left = Math.random() * 96 + "vw";
+                heart.style.fontSize = 14 + Math.random() * 18 + "px";
+                heart.style.animationDuration = 3.2 + Math.random() * 2.8 + "s";
+                heart.style.animationDelay = Math.random() * 0.8 + "s";
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 6500);
+            }
+        }
+
+        // =========================================================
+        // GALERI POLAROID: UPLOAD + SIMPAN DI LOCALSTORAGE + LIGHTBOX
+        // =========================================================
+        function loadSavedPhotos() {
+            for (let i = 0; i < 4; i++) {
+                try {
+                    const saved = localStorage.getItem(`newyear2027_photo_${i}`);
+                    if (saved) {
+                        const imgEl = document.getElementById(`photo-${i}`);
+                        if (imgEl) imgEl.src = saved;
+                    }
+                } catch (err) {
+                    // Abaikan jika storage penuh atau diblokir
+                }
+            }
+        }
+
+        function handlePhotoUpload(event, index) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const dataUrl = e.target.result;
+                const imgEl = document.getElementById(`photo-${index}`);
+                if (imgEl) imgEl.src = dataUrl;
+                try {
+                    localStorage.setItem(`newyear2027_photo_${index}`, dataUrl);
+                } catch (err) {
+                    // Tetap tampil meski ukuran gambar terlalu besar untuk localStorage
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+
+        const lightboxModal = document.getElementById("lightboxModal");
+        const lightboxImg = document.getElementById("lightboxImg");
+
+        function openLightbox(index) {
+            const imgEl = document.getElementById(`photo-${index}`);
+            if (!imgEl) return;
+            lightboxImg.src = imgEl.src;
+            lightboxModal.classList.remove("hidden");
+            lightboxModal.classList.add("flex");
+        }
+
+        function closeLightbox(event, force = false) {
+            if (force || event.target === lightboxModal) {
+                lightboxModal.classList.add("hidden");
+                lightboxModal.classList.remove("flex");
+            }
+        }
+
+        // =========================================================
+        // CANVAS BINTANG BERKELIP & KEMBANG API PASTEL LEMBUT
+        // =========================================================
+        const canvas = document.getElementById("skyCanvas");
+        const ctx = canvas.getContext("2d");
+        let stars = [];
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            stars = Array.from({ length: 85 }, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: Math.random() * 1.4 + 0.4,
+                alpha: Math.random(),
+                speed: Math.random() * 0.015 + 0.005,
+            }));
+        }
+
+        function createFirework(x, y) {
+            const colors = ["#fad7dc", "#fef0c7", "#f0b8c1", "#e8c166", "#d9c2f0"];
+            const count = 34;
+            for (let i = 0; i < count; i++) {
+                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
+                const speed = Math.random() * 2.8 + 1.1;
+                particles.push({
+                    x,
+                    y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    alpha: 1,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    size: Math.random() * 2.2 + 1.1,
+                    decay: Math.random() * 0.014 + 0.009,
+                });
+            }
+        }
+
+        function launchFireworkBurst(cx, cy, bursts = 2) {
+            for (let i = 0; i < bursts; i++) {
+                setTimeout(() => {
+                    const ox = cx + (Math.random() - 0.5) * 240;
+                    const oy = cy + (Math.random() - 0.5) * 140;
+                    createFirework(ox, oy);
+                }, i * 320);
+            }
+        }
+
+        function animateSky() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Gambar bintang berkelip
+            for (const s of stars) {
+                s.alpha += s.speed;
+                const twinkle = 0.25 + Math.abs(Math.sin(s.alpha)) * 0.7;
+                ctx.fillStyle = `rgba(255, 244, 224, ${twinkle})`;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Gambar partikel kembang api
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.025; // gravitasi lembut
+                p.alpha -= p.decay;
+
+                if (p.alpha <= 0) {
+                    particles.splice(i, 1);
+                    continue;
+                }
+
+                ctx.globalAlpha = p.alpha;
+                ctx.fillStyle = p.color;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            ctx.globalAlpha = 1;
+
+            requestAnimationFrame(animateSky);
+        }
+
+        window.addEventListener("resize", resizeCanvas);
+        window.addEventListener("load", () => {
+            resizeCanvas();
+            loadSavedPhotos();
+            animateSky();
+            // Kembang api pastel halus sesekali di latar belakang
+            setInterval(() => {
+                if (Math.random() > 0.4) {
+                    createFirework(
+                        Math.random() * canvas.width * 0.8 + canvas.width * 0.1,
+                        Math.random() * canvas.height * 0.4 + canvas.height * 0.1
+                    );
+                }
+            }, 4200);
+        });
+    </script>
+</body>
+</html>
